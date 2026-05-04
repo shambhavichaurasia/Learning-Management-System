@@ -1,11 +1,13 @@
 const express = require('express')
 const app = express();
+const dotenv = require("dotenv");
+dotenv.config();
 
 // packages
 const fileUpload = require('express-fileupload');
 const cookieParser = require('cookie-parser');
 const cors = require('cors');
-require('dotenv').config();
+
 
 // connection to DB and cloudinary
 const { connectDB } = require('./config/database');

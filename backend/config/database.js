@@ -1,19 +1,13 @@
+// config/database.js
 const mongoose = require('mongoose');
-require('dotenv').config();
 
-
-exports.connectDB = () => {
-    mongoose.connect(process.env.DATABASE_URL, {
-        useNewUrlParser: true,
-        useUnifiedTopology: true
-    })
-        .then(() => {
-            console.log('Database connected succcessfully');
-        })
-        .catch(error => {
-            console.log(`Error while connecting server with Database`);
-            console.log(error);
-            process.exit(1);
-        })
+exports.connectDB = async () => {
+    try {
+        await mongoose.connect(process.env.MONGODB_URL);
+        console.log('DB Connected Successfully');
+    } catch (error) {
+        console.log('DB Connection Failed');
+        console.error(error.message);
+        process.exit(1);
+    }
 };
-
